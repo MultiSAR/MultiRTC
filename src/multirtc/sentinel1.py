@@ -20,7 +20,7 @@ class S1BurstSlc(Slc):
         burst_id = int(burst_id)
         swath_num = int(swath[2])
         bursts = s1reader.load_bursts(str(safe_path), str(orbit_path), swath_num, polarization)
-        burst = [b for b in bursts if str(b.burst_id).endswith(f'{burst_id}_{swath.lower()}')][0]
+        burst = next(b for b in bursts if str(b.burst_id).endswith(f'{burst_id}_{swath.lower()}'))
         del bursts
         vrt_path = safe_path.parent / f'{burst_name}.vrt'
         burst.slc_to_vrt_file(vrt_path)

@@ -174,7 +174,7 @@ def plot_ale(cr_df, azmangle, project, outdir):
         'LOS',
         xytext=(np.cos(los) * 10, np.sin(los) * 10),
         xy=(0, 0),
-        arrowprops=dict(edgecolor='darkblue', arrowstyle='<-'),
+        arrowprops={'edgecolor': 'darkblue', 'arrowstyle': '<-'},
         color='darkblue',
     )
     ax.grid(True)

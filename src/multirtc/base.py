@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from datetime import datetime
 from pathlib import Path
+from typing import ClassVar
 
 import isce3
 import numpy as np
@@ -13,7 +14,7 @@ def to_isce_datetime(dt: datetime | np.datetime64) -> isce3.core.DateTime:
     elif isinstance(dt, np.datetime64):
         return isce3.core.DateTime(dt.item())
     else:
-        raise ValueError(f'Unsupported datetime type: {type(dt)}. Expected datetime or np.datetime64.')
+        raise TypeError(f'Unsupported datetime type: {type(dt)}. Expected datetime or np.datetime64.')
 
 
 def from_isce_datetime(dt: isce3.core.DateTime) -> datetime:
@@ -33,7 +34,7 @@ def print_wkt(slc):
 class Slc(ABC):
     """Template class for SLC objects that defines a common interface and enforces required attributes."""
 
-    required_attributes = {
+    required_attributes: ClassVar = {
         'id': str,
         'filepath': Path,
         'footprint': Polygon,
@@ -83,4 +84,3 @@ class Slc(ABC):
         Returns:
             The geogrid parameters for the SLC object.
         """
-        pass
