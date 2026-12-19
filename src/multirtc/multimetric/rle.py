@@ -48,7 +48,7 @@ def get_geo_info(image_path):
 
 def get_tiling_schema(reference_path, secondary_path, tile_size=1024):
     ref_trans, ref_bounds = get_geo_info(reference_path)
-    sec_trans, sec_bounds = get_geo_info(secondary_path)
+    _, sec_bounds = get_geo_info(secondary_path)
     inter_bounds = (
         max(ref_bounds[0], sec_bounds[0]),
         max(ref_bounds[1], sec_bounds[1]),

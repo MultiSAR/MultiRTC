@@ -54,7 +54,7 @@ def get_cr_df(bounds, date, azmangle, outdir):
     crdata = outdir / f'{date_str.split("+")[0]}_crdata.csv'
     if not crdata.exists():
         res = requests.get(
-            f'https://uavsar.jpl.nasa.gov/cgi-bin/corner-reflectors.pl?date={str(date_str)}&project=rosamond_plate_location'
+            f'https://uavsar.jpl.nasa.gov/cgi-bin/corner-reflectors.pl?date={date_str!s}&project=rosamond_plate_location'
         )
         crdata.write_bytes(res.content)
     cr_df = pd.read_csv(crdata)

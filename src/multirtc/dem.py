@@ -103,7 +103,7 @@ def check_antimeridean(poly: Polygon) -> list[Polygon]:
         for polygon_count in range(len(polys)):
             x, y = polys[polygon_count].exterior.coords.xy
             # if there are no longitude values above 180, continue
-            if not any([k > 180 for k in x]):
+            if not any(k > 180 for k in x):
                 continue
 
             # otherwise, wrap longitude values down by 360 degrees
@@ -193,7 +193,7 @@ def get_correction_geoid(bbox: Polygon, input_datum: str) -> str:
         return EGM2008_GEOID['WORLD'][0]
 
     if input_datum.upper() == 'NAD88':
-        for region, (correction_path, region_bbox) in NAD88.items():
+        for correction_path, region_bbox in NAD88.values():
             if bbox.intersects(region_bbox):
                 return correction_path
 
