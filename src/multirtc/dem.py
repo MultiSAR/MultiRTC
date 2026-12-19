@@ -193,7 +193,7 @@ def get_correction_geoid(bbox: Polygon, input_datum: str) -> str:
         return EGM2008_GEOID['WORLD'][0]
 
     if input_datum.upper() == 'NAD88':
-        for (correction_path, region_bbox) in NAD88.values():
+        for correction_path, region_bbox in NAD88.values():
             if bbox.intersects(region_bbox):
                 return correction_path
 
