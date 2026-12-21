@@ -21,7 +21,6 @@ classifiers=[
 dependencies = [
     "gdal",
     "numpy",
-    # "isce3", Not on pip
     "boto3",
     "requests",
     "lxml",
@@ -96,21 +95,15 @@ lines-after-imports = 2
 channels = ["conda-forge"]
 platforms = ["linux-64", "linux-aarch64", "osx-64", "osx-arm64"]
 
-[tool.pixi.pypi-options]
-no-build-isolation = ['isce3']
-
 [tool.pixi.dependencies]
+isce3-cpu = "*"
 pip = "*"
 gdal = ">=3.0"
-libgdal-netcdf = "*"
+libgdal-netcdf="*"
 numpy = ">=1.20"
 boto3 = "*"
 h5netcdf = "*"
 hdf5 = "*"
-cxx-compiler = "*"
-pkgconfig = "*"
-fftw = "*"
-pybind11 = "*"
 requests = "*"
 lxml = "*"
 shapely = "*"
@@ -135,19 +128,43 @@ pytest = "*"
 pytest-console-scripts = "*"
 pytest-cov = "*"
 ruff = "*"
+[tool.pixi.feature.isce3-dev.pypi-options]
+no-build-isolation = ["isce3"]
+
+[tool.pixi.feature.isce3-dev.dependencies]
+pip = "*"
+setuptools = "*"
+setuptools_scm = "*"
+wheel = "*"
+backoff = "*"
+cmake = ">=3.18"
+cxx-compiler = "*"
 eigen = "*"
-
-[tool.pixi.target.linux-64.dependencies]
-pyre = "*"
-
-[tool.pixi.target.linux-aarch64.pypi-dependencies]
-pyre = "*"
-
-[tool.pixi.target.osx-64.dependencies]
-pyre = "*"
-
-[tool.pixi.target.osx-arm64.dependencies]
-pyre = "*"
+fftw = "*"
+gdal = ">=3.6"
+gmock = ">=1.10"
+gtest = ">=1.10"
+h5py = ">=3"
+hdf5 = ">=1.10.2, !=1.14.0"
+libgdal-hdf5 = "*"
+libgdal-netcdf = "*"
+ninja = "*"
+numpy = ">=1.20"
+pyaps3 = ">=0.3"
+pkgconfig = "*"
+pybind11 = ">=2.5"
+pysolid = ">=0.2"
+pytest = "*"
+pytest-cov = "*"
+pytest-console-scripts = "*"
+ruff = "*"
+raider-base = ">=0.4.5"
+ruamel = "*"
+scipy = "!=1.10.0"
+shapely = ">=2"
+snaphu = ">=0.4"
+whirlwind-insar = ">=0.10.0"
+yamale = "*"
 
 [tool.pixi.feature.pycharm.dependencies]
 pixi-pycharm = "*"
@@ -163,47 +180,54 @@ python = "3.12.*"
 
 [tool.pixi.environments]
 default = { features = ["develop", "pycharm"], solve-group = "default" }
-py310 = { features = ["develop", "py310"]}
-py311 = { features = ["develop", "py311"]}
-py312 = { features = ["develop", "py312"], solve-group = "default"}
+py310 = { features = ["develop", "py310"] }
+py311 = { features = ["develop", "py311"] }
+py312 = { features = ["develop", "py312"], solve-group = "default" }
+isce3-dev = { features = ["develop", "isce3-dev", "py312"], no-default-feature = true }
 
-[tool.pixi.tasks.install-isce3]
+[tool.pixi.feature.isce3-dev.tasks.install-radar]
 cmd = [
     "python",
     "-m",
     "pip",
     "install",
-    "h5py",
-    "git+https://github.com/isce-framework/isce3.git",
-]
-depends-on = []
-
-[tool.pixi.tasks.install-radar]
-cmd = [
-    "python",
-    "-m",
-    "pip",
-    "install",
-    "ruamel.yaml",
     "git+https://github.com/opera-adt/COMPASS.git",
     "git+https://github.com/isce-framework/s1-reader.git",
 ]
 depends-on = ["install-isce3"]
 
-[tool.pixi.tasks.install-editable]
+[tool.pixi.feature.isce3-dev.tasks.install-editable]
 cmd = [
     "python",
     "-m",
     "pip",
     "install",
+    "--no-build-isolation",
+    "--no-deps",
     "-e",
     ".",
 ]
 depends-on = ["install-radar"]
 
-[tool.pixi.tasks.tests]
+
+[tool.pixi.feature.isce3-dev.tasks.install-isce3]
 cmd = [
-    "pytest",
-    "--cov=multirtc",
+    "python",
+    "-m",
+    "pip",
+    "install",
+    "--no-build-isolation",
+    "git+https://github.com/isce-framework/isce3.git",
 ]
-depends-on = ["install-editable"]
+
+[tool.pixi.feature.isce3-dev.target.linux-64.dependencies]
+pyre = "*"
+
+[tool.pixi.feature.isce3-dev.target.linux-aarch64.pypi-dependencies]
+pyre = "*"
+
+[tool.pixi.feature.isce3-dev.target.osx-64.dependencies]
+pyre = "*"
+
+[tool.pixi.feature.isce3-dev.target.osx-arm64.dependencies]
+pyre = "*"
