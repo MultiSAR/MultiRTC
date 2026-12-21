@@ -34,6 +34,35 @@ I have done my best to accurately reflect the support status of each SAR image t
 
 \*Polar image grid support is implemented via the [approach detailed by Piyush Agram](https://arxiv.org/abs/2503.07889v1) in his recent technical note. I have implemented his method in a fork of the main ISCE3 repo, which you can view [here](https://github.com/forrestfwilliams/isce3/tree/pfa). The long-term plan is to merge this into the main ISCE3 repo but until that is complete, polar grid support is only available via this project's `pfa`-suffixed docker containers. See the running via docker section for more details.
 
+## Installation
+
+1. Ensure that pixi is installed on your system: <https://pixi.sh/latest/installation/>.
+2. Clone the `MultiRTC` repository and navigate to the root directory of this project
+   ```bash
+   git clone https://github.com/ASFHyP3/MultiRTC.git
+   cd MultiRTC
+   ```
+3. Setup the development environment
+   ```bash
+    pixi install -e default
+   ```
+
+    This default installation will download isce3 directly from conda-forge. If you would prefer to build your own isce3, you can use the alternate installation. If an environment is active (inlcuding base), you must run `conda deactivate` first
+    ```bash 
+    pixi run -e isce3-dev install-editable
+    ```
+
+4. (optional) [traditional conda-like activation](https://pixi.sh/latest/workspace/environment/#traditional-conda-activate-like-activation) of the pixi environment
+   ```bash
+   eval "$(pixi shell-hook)"
+   ```
+
+    > [!TIP]
+    > If you skip this, you'll need to prefix commands with `pixi run`.
+5. (optional) Setup your IDE to work with pixi:
+   * PyCharm: https://pixi.sh/dev/integration/editor/jetbrains/
+   * VSCode: https://pixi.sh/dev/integration/editor/vscode/
+
 ## Usage
 
 To create an RTC, use the `multirtc` CLI entrypoint using the following pattern:
@@ -148,21 +177,6 @@ We're currently working on this package on a "best effort" basis with no specifi
 - [Open an issue](https://github.com/forrestfwilliams/multirtc/issues/new) requesting support for your dataset and encourage others to like or comment on it.
 - Provides links to example datasets over the Rosamond, California corner reflector site (Lat/Lon 34.799,-118.095) for performing cal/val.
 - Reach out to us about funding the development required to add your dataset.
-
-## Developer Setup
-1. Ensure that conda is installed on your system (we recommend using [mambaforge](https://github.com/conda-forge/miniforge#mambaforge) to reduce setup times).
-2. Download a local version of the `multirtc` repository (`git clone https://github.com/forrestfwilliams/multirtc.git`)
-3. In the base directory for this project call `mamba env create -f environment.yml` to create your Python environment, then activate it (`mamba activate multirtc`)
-4. Finally, install a development version of the package (`python -m pip install -e .`)
-
-To run all commands in sequence use:
-```bash
-git clone https://github.com/forrestfwilliams/multirtc.git
-cd multirtc
-mamba env create -f environment.yml
-mamba activate multirtc
-python -m pip install -e .
-```
 
 ## License
 MultiRTC is licensed under the BSD-3-Clause license. See the LICENSE file for more details.
