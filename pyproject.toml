@@ -95,6 +95,9 @@ lines-after-imports = 2
 channels = ["conda-forge"]
 platforms = ["linux-64", "linux-aarch64", "osx-64", "osx-arm64"]
 
+[tool.pixi.pypi-dependencies]
+multirtc = { path = ".", editable = true}
+
 [tool.pixi.dependencies]
 isce3-cpu = "*"
 pip = "*"
@@ -119,6 +122,7 @@ urllib3 = "*"
 matplotlib = "*"
 pandas = "*"
 lmfit = "*"
+s1reader = ">=0.2.5"
 scipy = "*"
 scikit-image = "*"
 setuptools = "*"
