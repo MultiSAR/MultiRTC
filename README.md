@@ -42,10 +42,16 @@ I have done my best to accurately reflect the support status of each SAR image t
    git clone https://github.com/ASFHyP3/MultiRTC.git
    cd MultiRTC
    ```
-3. setup the development environment
+3. Setup the development environment
    ```bash
-    pixi run install-editable
+    pixi install -e default
    ```
+
+    This default installation will download isce3 directly from conda-forge. If you would prefer to build your own isce3, you can use the alternate installation. If an environment is active (inlcuding base), you must run `conda deactivate` first
+    ```bash 
+    pixi run -e isce3-dev install-editable
+    ```
+
 4. (optional) [traditional conda-like activation](https://pixi.sh/latest/workspace/environment/#traditional-conda-activate-like-activation) of the pixi environment
    ```bash
    eval "$(pixi shell-hook)"
@@ -53,7 +59,7 @@ I have done my best to accurately reflect the support status of each SAR image t
 
     > [!TIP]
     > If you skip this, you'll need to prefix commands with `pixi run`.
-5. (optional) Setup you IDE to work with pixi:
+5. (optional) Setup your IDE to work with pixi:
    * PyCharm: https://pixi.sh/dev/integration/editor/jetbrains/
    * VSCode: https://pixi.sh/dev/integration/editor/vscode/
 
@@ -171,21 +177,6 @@ We're currently working on this package on a "best effort" basis with no specifi
 - [Open an issue](https://github.com/forrestfwilliams/multirtc/issues/new) requesting support for your dataset and encourage others to like or comment on it.
 - Provides links to example datasets over the Rosamond, California corner reflector site (Lat/Lon 34.799,-118.095) for performing cal/val.
 - Reach out to us about funding the development required to add your dataset.
-
-## Developer Setup
-1. Ensure that conda is installed on your system (we recommend using [mambaforge](https://github.com/conda-forge/miniforge#mambaforge) to reduce setup times).
-2. Download a local version of the `multirtc` repository (`git clone https://github.com/forrestfwilliams/multirtc.git`)
-3. In the base directory for this project call `mamba env create -f environment.yml` to create your Python environment, then activate it (`mamba activate multirtc`)
-4. Finally, install a development version of the package (`python -m pip install -e .`)
-
-To run all commands in sequence use:
-```bash
-git clone https://github.com/forrestfwilliams/multirtc.git
-cd multirtc
-mamba env create -f environment.yml
-mamba activate multirtc
-python -m pip install -e .
-```
 
 ## License
 MultiRTC is licensed under the BSD-3-Clause license. See the LICENSE file for more details.

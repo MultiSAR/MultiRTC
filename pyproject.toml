@@ -158,19 +158,14 @@ pytest = "*"
 pytest-cov = "*"
 pytest-console-scripts = "*"
 ruff = "*"
-raider-base = ">=0.4.5"
+scikit-build-core = "*" # Added for alternative install - isce3 custom build
 ruamel = "*"
 scipy = "!=1.10.0"
 shapely = ">=2"
-snaphu = ">=0.4"
-whirlwind-insar = ">=0.10.0"
 yamale = "*"
 
 [tool.pixi.feature.pycharm.dependencies]
 pixi-pycharm = "*"
-
-[tool.pixi.feature.py310.dependencies]
-python = "3.10.*"
 
 [tool.pixi.feature.py311.dependencies]
 python = "3.11.*"
@@ -180,7 +175,6 @@ python = "3.12.*"
 
 [tool.pixi.environments]
 default = { features = ["develop", "pycharm"], solve-group = "default" }
-py310 = { features = ["develop", "py310"] }
 py311 = { features = ["develop", "py311"] }
 py312 = { features = ["develop", "py312"], solve-group = "default" }
 isce3-dev = { features = ["develop", "isce3-dev", "py312"], no-default-feature = true }
@@ -221,13 +215,22 @@ cmd = [
 ]
 
 [tool.pixi.feature.isce3-dev.target.linux-64.dependencies]
-pyre = "*"
+pyre = ">=1.12.5,<=1.13.0"
+raider-base = ">=0.4.5"
+snaphu = ">=0.4"
+whirlwind-insar = ">=0.10.0"
 
 [tool.pixi.feature.isce3-dev.target.linux-aarch64.pypi-dependencies]
-pyre = "*"
+pyre = ">=1.12.5,<=1.13.0"
 
 [tool.pixi.feature.isce3-dev.target.osx-64.dependencies]
-pyre = "*"
+pyre = ">=1.12.5,<=1.13.0"
+raider-base = ">=0.4.5"
+snaphu = ">=0.4"
+whirlwind-insar = ">=0.10.0"
 
 [tool.pixi.feature.isce3-dev.target.osx-arm64.dependencies]
-pyre = "*"
+pyre = ">=1.12.5,<=1.13.0"
+raider-base = ">=0.4.5"
+snaphu = ">=0.4"
+whirlwind-insar = ">=0.10.0"
